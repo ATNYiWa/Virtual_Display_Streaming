@@ -1,0 +1,7 @@
+G:\虚拟显示器串流\dist\scripts\allow-firewall.bat
+G:\虚拟显示器串流\dist\scripts\allow-firewall.ps1
+G:\虚拟显示器串流\dist\scripts\build.bat
+G:\虚拟显示器串流\dist\scripts\build.ps1
+G:\虚拟显示器串流\dist\scripts\install-driver.bat
+G:\虚拟显示器串流\dist\scripts\install-driver.ps1
+G:\虚拟显示器串流\dist\VDStream.exe

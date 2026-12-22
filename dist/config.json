@@ -1,0 +1,15 @@
+{
+  "port": 8787,
+  "openBrowser": true,
+  "virtualDisplay": {
+    "width": 1920,
+    "height": 1080,
+    "hz": 60
+  },
+  "stream": {
+    "quality": "high",
+    "encoder": "auto",
+    "capture": "auto",
+    "drawMouse": true
+  }
+}

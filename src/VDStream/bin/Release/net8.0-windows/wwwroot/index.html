@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>无线虚拟扩展屏 · 控制台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/host.css" />
+</head>
+<body class="host-body">
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+          <rect x="4" y="8" width="40" height="26" rx="7" fill="url(#g1)" />
+          <rect x="9" y="13" width="30" height="16" rx="3" fill="#07101d" fill-opacity=".82" />
+          <path d="M17 40h14M24 34v6" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" />
+          <path d="M19 21.5l4 4 7-7" stroke="#35d6c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="g1" x1="4" y1="8" x2="44" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#35d6c4" /><stop offset="1" stop-color="#5b8cff" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">无线虚拟扩展屏</div>
+        <div class="brand-sub">VDStream · 把虚拟显示器通过 WiFi 投到任何设备</div>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="topDot" class="dot"></span>
+      <span id="topStatusText">正在连接本地服务…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="col-main">
+      <div id="driverBanner" class="banner hidden">
+        <div class="banner-icon warn">!</div>
+        <div class="banner-body">
+          <div class="banner-title" id="driverBannerTitle">需要安装虚拟显示驱动</div>
+          <div class="banner-text" id="driverBannerText">Windows 没有内置虚拟显示器，需要安装签名驱动后才能创建虚拟屏。</div>
+          <div class="banner-actions">
+            <button id="installDriverBtn" class="btn btn-primary btn-sm">安装驱动（需要管理员）</button>
+            <span class="banner-note">官方 Parsec VDD 0.45 · 正式签名 · 约 0.5 MB · 可随时卸载</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ffmpegBanner" class="banner hidden">
+        <div class="banner-icon warn">!</div>
+        <div class="banner-body">
+          <div class="banner-title">未找到 FFmpeg</div>
+          <div class="banner-text">采集和编码需要 FFmpeg。请运行 <code>winget install Gyan.FFmpeg</code>，或把 <code>ffmpeg.exe</code> 放到程序目录下的 <code>tools\</code> 文件夹，然后重新启动本程序。</div>
+        </div>
+      </div>
+
+      <section class="card hero">
+        <div class="hero-info">
+          <div class="eyebrow">观看端 · 同一 WiFi 下扫码即看</div>
+          <h1 id="heroTitle">用手机 / 平板扩展你的 Windows 桌面</h1>
+          <p id="heroDesc" class="hero-desc">创建一块虚拟显示器，把要投屏的窗口拖过去，再通过 WiFi 实时传输到其他设备。</p>
+
+          <div id="urlBox" class="url-box hidden">
+            <select id="urlSelect" class="url-select hidden" title="选择手机可访问的地址" aria-label="观看地址"></select>
+            <code id="viewerUrl" class="mono"></code>
+            <button id="copyUrlBtn" class="btn btn-ghost btn-sm" type="button">复制链接</button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-chip">
+              <span class="meta-label">访问码</span>
+              <strong id="accessCode" class="mono">----</strong>
+              <button id="copyCodeBtn" class="icon-btn" type="button" title="复制访问码" aria-label="复制访问码">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              </button>
+            </div>
+            <div class="meta-chip">
+              <span class="pulse-dot" id="viewerPulse"></span>
+              <span id="viewerCount">0 台设备已连接</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="primaryActionBtn" class="btn btn-primary btn-lg">开启虚拟屏</button>
+            <button id="primaryTestBtn" class="btn btn-ghost">仅串流当前主屏（测试）</button>
+          </div>
+        </div>
+
+        <div class="hero-qr">
+          <div class="qr-frame" id="qrFrame">
+            <img id="qrImg" alt="观看二维码" width="200" height="200" />
+            <div id="qrPlaceholder" class="qr-placeholder hidden">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              <span>未检测到局域网地址</span>
+            </div>
+          </div>
+          <div class="qr-caption" id="qrCaption">手机扫码，或输入访问码观看</div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head">
+            <h2>虚拟显示器</h2>
+            <span id="vddBadge" class="badge">未开启</span>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>分辨率</span>
+              <select id="resSelect"></select>
+            </label>
+            <label class="field">
+              <span>刷新率</span>
+              <select id="hzSelect">
+                <option value="60">60 Hz</option>
+                <option value="144">144 Hz</option>
+                <option value="240">240 Hz</option>
+              </select>
+            </label>
+          </div>
+          <div class="card-actions">
+            <button id="applyDisplayBtn" class="btn btn-primary">开启虚拟屏</button>
+            <button id="removeDisplayBtn" class="btn btn-danger-ghost" disabled>关闭虚拟屏</button>
+          </div>
+          <p class="fineprint">虚拟屏会以“扩展桌面”的方式出现在 Windows 显示设置中。高刷新率仅在流式传输时按所选帧率取帧，不会增加 WiFi 负担。</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>串流画质</h2>
+            <span id="streamBadge" class="badge">待机</span>
+          </div>
+          <div id="qualityGroup" class="segmented" role="group" aria-label="画质预设"></div>
+          <div class="field-row">
+            <label class="field">
+              <span>编码器</span>
+              <select id="encoderSelect"></select>
+            </label>
+            <label class="field">
+              <span>采集方式</span>
+              <select id="captureSelect">
+                <option value="auto">自动（优先 DXGI）</option>
+                <option value="ddagrab">DXGI 桌面复制（推荐）</option>
+                <option value="gdigrab">GDI 兼容模式</option>
+              </select>
+            </label>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="mouseCheck" />
+            <span class="check-box"></span>
+            <span>在画面中显示鼠标指针</span>
+          </label>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>显示器</h2>
+          <span class="muted small" id="displayCount"></span>
+        </div>
+        <div id="displayList" class="display-list"></div>
+      </section>
+    </section>
+
+    <aside class="col-side">
+      <section class="card status-card">
+        <div class="card-head">
+          <h2>运行状态</h2>
+          <span id="driverBadge" class="badge">驱动检测中</span>
+        </div>
+        <dl class="kv">
+          <div><dt>串流</dt><dd id="stStream">待机</dd></div>
+          <div><dt>串流目标</dt><dd id="stTarget">未选择</dd></div>
+          <div><dt>输出画面</dt><dd id="stOutput">—</dd></div>
+          <div><dt>编码 / 采集</dt><dd id="stEncoder">—</dd></div>
+          <div><dt>实时帧率 / 码率</dt><dd id="stRate">—</dd></div>
+          <div><dt>在线设备</dt><dd id="stViewers">0 台</dd></div>
+        </dl>
+        <div id="streamError" class="alert error hidden"></div>
+        <button id="firewallBtn" class="btn btn-ghost btn-sm full" type="button">放行防火墙端口（需要管理员）</button>
+      </section>
+
+      <section class="card logs-card">
+        <div class="card-head">
+          <h2>运行日志</h2>
+          <span class="muted small">最近 80 条</span>
+        </div>
+        <div id="logBox" class="log-box" aria-live="polite"></div>
+      </section>
+
+      <section class="card help-card">
+        <div class="card-head"><h2>使用步骤</h2></div>
+        <ol class="steps">
+          <li><span>1</span><div>点击“开启虚拟屏”，Windows 中会出现一块新的虚拟显示器。</div></li>
+          <li><span>2</span><div>把要投屏的窗口拖到这块虚拟屏上（或在其上打开应用）。</div></li>
+          <li><span>3</span><div>让手机 / 平板连接同一 WiFi，扫码或输入访问码即可实时观看。</div></li>
+        </ol>
+        <p class="fineprint">电脑端需要允许 Windows 防火墙放行入站连接，否则其他设备无法访问。可点击上方“放行防火墙端口”（放行“专用 / 域”网络，以及电脑热点网段 192.168.137.0/24；其他“公用网络”WiFi 需先改为“专用网络”）。</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/js/host.js"></script>
+</body>
+</html>

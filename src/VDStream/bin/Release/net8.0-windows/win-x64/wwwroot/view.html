@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>无线扩展屏 · 观看端</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/view.css" />
+</head>
+<body class="viewer-body">
+  <canvas id="videoCanvas" width="1280" height="720" aria-label="远程画面"></canvas>
+  <img id="mjpegImg" class="mjpeg-img hidden" alt="远程画面（兼容模式）" />
+
+  <div id="waiting" class="waiting hidden">
+    <div class="spinner"></div>
+    <div id="waitingText" class="waiting-text">正在连接…</div>
+  </div>
+
+  <div id="connectScreen" class="connect-screen">
+    <div class="connect-card">
+      <div class="viewer-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+          <rect x="4" y="8" width="40" height="26" rx="7" fill="url(#vg1)" />
+          <rect x="9" y="13" width="30" height="16" rx="3" fill="#07101d" fill-opacity=".82" />
+          <path d="M17 40h14M24 34v6" stroke="url(#vg1)" stroke-width="3" stroke-linecap="round" />
+          <path d="M19 21.5l4 4 7-7" stroke="#35d6c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="vg1" x1="4" y1="8" x2="44" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#35d6c4" /><stop offset="1" stop-color="#5b8cff" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1>无线扩展屏</h1>
+      <p class="connect-sub">输入电脑控制台显示的 8 位访问码，即可观看电脑的虚拟扩展屏。</p>
+      <form id="codeForm" class="code-form" autocomplete="off" novalidate>
+        <input id="codeInput" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" placeholder="访问码，例如 ABCD-EFGH" aria-label="访问码" />
+        <button id="connectBtn" class="btn btn-primary btn-lg" type="submit">连接</button>
+      </form>
+      <div id="connectError" class="alert error hidden"></div>
+      <div id="compatNote" class="alert warn hidden">当前浏览器或当前连接方式不支持 WebCodecs（手机通过局域网 HTTP 访问时浏览器不会开放 WebCodecs），将自动使用<strong>兼容模式（MJPEG）</strong>观看，约 720p · 15fps；轻触画面仍可显示或隐藏控制栏。</div>
+      <p class="connect-tip">手机 / 平板需与电脑连接同一个 WiFi 或电脑热点；轻触画面可显示或隐藏控制栏。</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-bar">
+      <div class="hud-left">
+        <span id="hudDot" class="dot warn"></span>
+        <span id="hudStatus">连接中…</span>
+      </div>
+      <div class="hud-badges">
+        <span id="badgeRes" class="hud-badge">--</span>
+        <span id="badgeFps" class="hud-badge">-- fps</span>
+        <span id="badgeLatency" class="hud-badge">-- ms</span>
+        <span id="badgeBitrate" class="hud-badge">-- Mbps</span>
+      </div>
+      <div class="hud-actions">
+        <button id="fullscreenBtn" class="hud-btn" type="button" title="全屏" aria-label="全屏">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <span id="fullscreenLabel">全屏</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/view.js"></script>
+</body>
+</html>

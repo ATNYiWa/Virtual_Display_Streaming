@@ -1,0 +1,53 @@
+{
+  "Files": [
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\css\\common.css",
+      "PackagePath": "staticwebassets\\css\\common.css"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\css\\host.css",
+      "PackagePath": "staticwebassets\\css\\host.css"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\css\\view.css",
+      "PackagePath": "staticwebassets\\css\\view.css"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\favicon.svg",
+      "PackagePath": "staticwebassets\\favicon.svg"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\js\\host.js",
+      "PackagePath": "staticwebassets\\js\\host.js"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\js\\view.js",
+      "PackagePath": "staticwebassets\\js\\view.js"
+    },
+    {
+      "Id": "G:\\虚拟显示器串流\\src\\VDStream\\wwwroot\\view.html",
+      "PackagePath": "staticwebassets\\view.html"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-windows\\win-x64\\staticwebassets\\msbuild.VDStream.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-windows\\win-x64\\staticwebassets\\msbuild.build.VDStream.props",
+      "PackagePath": "build\\VDStream.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-windows\\win-x64\\staticwebassets\\msbuild.buildMultiTargeting.VDStream.props",
+      "PackagePath": "buildMultiTargeting\\VDStream.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-windows\\win-x64\\staticwebassets\\msbuild.buildTransitive.VDStream.props",
+      "PackagePath": "buildTransitive\\VDStream.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
